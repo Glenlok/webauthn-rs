@@ -14,6 +14,9 @@ pub type WebauthnResult<T> = core::result::Result<T, WebauthnError>;
 #[derive(Debug, thiserror::Error)]
 #[allow(missing_docs)]
 pub enum WebauthnError {
+    #[error("The current system time is unavailable")]
+    SystemTimeUnavailable,
+    
     #[error("The configuration was invalid")]
     Configuration,
 
