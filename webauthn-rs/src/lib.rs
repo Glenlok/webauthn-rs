@@ -1312,6 +1312,21 @@ impl Webauthn {
 
 #[cfg(any(all(doc, not(doctest)), feature = "conditional-ui"))]
 impl Webauthn {
+    /// Initiate discoverable authentication for an explicit passkey chooser.
+    ///
+    /// The caller must invoke `navigator.credentials.get` in response to a user
+    /// action and store the returned authentication state on the server.
+    ///
+    /// # Errors
+    /// Returns an error if the authentication challenge cannot be generated.
+    pub fn start_discoverable_chooser_authentication(
+        &self,
+    ) -> WebauthnResult<(RequestChallengeResponse, DiscoverableAuthentication)> {
+        let (mut challenge, state) = self.start_discoverable_authentication()?;
+        challenge.mediation = None;
+        Ok((challenge, state))
+    }
+
     /// This function will initiate a conditional ui authentication for discoverable
     /// credentials.
     ///
